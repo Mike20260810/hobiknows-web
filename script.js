@@ -361,6 +361,98 @@ async function loadTravelPosts() {
 
 
 /* =========================================================
+   Home Page: Sync Latest Insights Cards from Highlight CMS
+   ========================================================= */
+
+async function loadHomeLatestInsights() {
+  const insightsGrid = document.getElementById("home-latest-insights-grid");
+  if (!insightsGrid) return;
+
+  const CACHE_KEY = "hobiknows_highlight_cache_v1";
+
+  const formatShortDate = (dateStr) => {
+    if (!dateStr) return "RECENT";
+    const d = new Date(dateStr);
+    return isNaN(d)
+      ? "RECENT"
+      : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  };
+
+  const renderCards = (posts) => {
+    if (!Array.isArray(posts) || posts.length === 0) return;
+
+    const topThree = posts.slice(0, 3);
+    insightsGrid.innerHTML = topThree
+      .map((post) => {
+        const imgSrc = post.image
+          ? post.image.replace(/^\//, "")
+          : "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=700&q=80";
+        const detailUrl = post.downloadUrl
+          ? `article.html?path=${encodeURIComponent(post.downloadUrl)}`
+          : "highlight.html";
+
+        return `
+          <article class="article-card">
+            <a href="${detailUrl}" style="text-decoration:none; color:inherit; display:block; height:100%;">
+              <div class="article-thumb" style="background-image:url('${imgSrc}')"></div>
+              <div class="article-body">
+                <div class="article-meta">
+                  <span class="badge blue-badge">${post.category || "INSIGHT"}</span>
+                  <span>${formatShortDate(post.date)}</span>
+                </div>
+                <h4>${post.title || "Untitled"}</h4>
+                <p>${post.summary || (post.body ? post.body.slice(0, 100) + "..." : "")}</p>
+              </div>
+            </a>
+          </article>
+        `;
+      })
+      .join("");
+  };
+
+  // 1. 캐시된 데이터가 있으면 즉시 렌더링
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      renderCards(JSON.parse(cached));
+    } catch (e) {
+      localStorage.removeItem(CACHE_KEY);
+    }
+  }
+
+  // 2. GitHub posts/highlight 폴더에서 최신 글 동기화
+  try {
+    const res = await fetch(
+      "https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/highlight"
+    );
+    if (!res.ok) return;
+
+    const files = await res.json();
+    const mdFiles = files.filter((f) => f.name.endsWith(".md"));
+    if (mdFiles.length === 0) return;
+
+    const posts = await Promise.all(
+      mdFiles.map(async (file) => {
+        const r = await fetch(file.download_url);
+        const { meta, body } = parseMarkdown(await r.text());
+        return { ...meta, body, downloadUrl: file.download_url };
+      })
+    );
+
+    posts.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+    const serialized = JSON.stringify(posts);
+    if (cached !== serialized) {
+      localStorage.setItem(CACHE_KEY, serialized);
+      renderCards(posts);
+    }
+  } catch (e) {
+    console.error("Failed to sync home latest insights:", e);
+  }
+}
+
+
+/* =========================================================
    Home Page: Sync Latest Travel & Stash Cards from CMS
    ========================================================= */
 
@@ -490,5 +582,6 @@ document.addEventListener("DOMContentLoaded", () => {
   loadHighlightPosts();
   loadStashItems();
   loadTravelPosts();
+  loadHomeLatestInsights();
   loadHomeLatestDiscoveries();
 });
