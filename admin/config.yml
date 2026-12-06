@@ -4,7 +4,9 @@ backend:
   name: github
   repo: Mike20260810/hobiknows-web
   branch: main
-  
+  base_url: https://hobiknows.com
+  auth_endpoint: api/auth
+
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
 
