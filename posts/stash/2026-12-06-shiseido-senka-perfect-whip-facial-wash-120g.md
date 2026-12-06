@@ -8,5 +8,5 @@ summary: Japan's iconic rich, micro-foam facial cleanser formulated with silk
   essence and double hyaluronic acid. Gently lifts away impurities and excess
   oil while leaving skin hydrated, soft, and refreshed without stripping
   moisture.
-amazon_url: https://www.amazon.com/dp/B01BTN5XEO?tag=hobiknows-20
+amazon_url: https://link.amazon/B070AiSst
 ---
