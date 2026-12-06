@@ -1,5 +1,5 @@
 ---
-title: "Pan Pacific Hanoi: The Ultimate West Lake Stay & Executive Lounge Review"
+title: "Pan Pacific Hanoi: The Ultimate West Lake Stay & Pacific Club Lounge Review"
 date: 2026-12-06T18:14:00.000+09:00
 category: STAYS
 location: HANOI, VIETNAM
