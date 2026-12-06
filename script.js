@@ -212,7 +212,6 @@ async function loadStashItems() {
     }).join("");
   };
 
-  // 1. 캐시된 데이터가 있으면 즉시 렌더링
   const cached = localStorage.getItem(CACHE_KEY);
   if (cached) {
     try {
@@ -225,7 +224,6 @@ async function loadStashItems() {
     }
   }
 
-  // 2. GitHub에서 최신 데이터 동기화
   try {
     const response = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/stash");
     if (!response.ok) return;
@@ -260,6 +258,108 @@ async function loadStashItems() {
 }
 
 
+/* =========================================================
+   Decap CMS Markdown Fetcher for Travel Page
+   ========================================================= */
+
+async function loadTravelPosts() {
+  const travelGrid = document.getElementById("travel-items-grid");
+  if (!travelGrid) return;
+
+  const CACHE_KEY = "hobiknows_travel_cache_v1";
+
+  const renderCards = (items) => {
+    if (!items.length) {
+      travelGrid.innerHTML = `<p style="color:#637085;">No travel guides published yet. Add your first journey in the CMS!</p>`;
+      return;
+    }
+
+    travelGrid.innerHTML = items.map((item, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      const imgSrc = item.image
+        ? item.image.replace(/^\//, "")
+        : "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80";
+
+      const isExternal = Boolean(item.external_url);
+      const linkHref = isExternal
+        ? item.external_url
+        : `article.html?path=${encodeURIComponent(item.downloadUrl)}&back=travel`;
+      const linkAttrs = isExternal ? `target="_blank" rel="nofollow noopener noreferrer"` : "";
+      const linkText = isExternal ? "Explore Now" : "Read Guide";
+
+      return `
+        <article class="travel-card-item">
+          <a href="${linkHref}" ${linkAttrs} class="travel-thumb" style="display:block;">
+            <img src="${imgSrc}" alt="${item.title || 'Travel Guide'}">
+            <span class="travel-badge">${num} · ${item.badge || 'GUIDE'}</span>
+          </a>
+          <div class="travel-body">
+            <div class="travel-meta">
+              <span>${item.category || 'CITY GUIDE'}</span>
+              <span>${item.location || 'WORLDWIDE'}</span>
+            </div>
+            <h3>
+              <a href="${linkHref}" ${linkAttrs} style="color:inherit; text-decoration:none;">
+                ${item.title || 'Untitled Journey'}
+              </a>
+            </h3>
+            <p>${item.summary || (item.body ? item.body.slice(0, 120) + '...' : '')}</p>
+            <a href="${linkHref}" ${linkAttrs} class="travel-link">
+              ${linkText} <span>→</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }).join("");
+  };
+
+  // 1. 캐시된 데이터가 있으면 즉시 렌더링
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      const parsedCache = JSON.parse(cached);
+      if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+        renderCards(parsedCache);
+      }
+    } catch (e) {
+      localStorage.removeItem(CACHE_KEY);
+    }
+  }
+
+  // 2. GitHub에서 최신 데이터 동기화
+  try {
+    const response = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/travel");
+    if (!response.ok) return;
+
+    const files = await response.json();
+    const mdFiles = files.filter(file => file.name.endsWith(".md"));
+
+    const items = await Promise.all(
+      mdFiles.map(async (file) => {
+        const res = await fetch(file.download_url);
+        const text = await res.text();
+        const { meta, body } = parseMarkdown(text);
+        return { ...meta, body, downloadUrl: file.download_url };
+      })
+    );
+
+    items.sort((a, b) => {
+      const dateA = a.date ? new Date(a.date).getTime() : 0;
+      const dateB = b.date ? new Date(b.date).getTime() : 0;
+      return dateB - dateA;
+    });
+
+    const serialized = JSON.stringify(items);
+    if (cached !== serialized) {
+      localStorage.setItem(CACHE_KEY, serialized);
+      renderCards(items);
+    }
+  } catch (error) {
+    console.error("Error loading Travel posts:", error);
+  }
+}
+
+
 /* ===========================
    Page Init
    =========================== */
@@ -268,4 +368,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initDropdownMenus();
   loadHighlightPosts();
   loadStashItems();
+  loadTravelPosts();
 });
