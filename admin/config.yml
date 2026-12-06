@@ -38,3 +38,19 @@ collections:
       - { label: "Short Description", name: "summary", widget: "text" }
       - { label: "Amazon Affiliate Link", name: "amazon_url", widget: "string" }
       - { label: "YouTube Shorts Link", name: "shorts_url", widget: "string", required: false }
+
+  - name: "travel"
+    label: "Travel Guides & Journeys"
+    folder: "posts/travel"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Guide Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Category", name: "category", widget: "select", options: ["CITY GUIDE", "ITINERARY", "HIDDEN GEMS", "STAYS", "PACKING & GEAR"] }
+      - { label: "Destination / Region", name: "location", widget: "string", hint: "예: SOUTH KOREA, JAPAN, WORLDWIDE" }
+      - { label: "Badge Label", name: "badge", widget: "string", default: "GUIDE", hint: "예: SEOUL, TOKYO, ESSENTIALS" }
+      - { label: "Cover Image", name: "image", widget: "image" }
+      - { label: "Short Summary", name: "summary", widget: "text" }
+      - { label: "External Link (Optional)", name: "external_url", widget: "string", required: false, hint: "외부 예약/제휴 링크로 바로 연결할 경우 입력 (비워두면 본문 상세 페이지로 연결)" }
+      - { label: "Body (Guide Content)", name: "body", widget: "markdown", required: false }
