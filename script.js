@@ -13,38 +13,32 @@ function initDropdownMenus() {
 
     if (!toggle || !menu) return;
 
-    // 클릭 / 터치로 열기
     toggle.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
 
       const isOpen = dropdown.classList.contains("open");
 
-      // 다른 드롭다운 닫기
       dropdowns.forEach((item) => {
         item.classList.remove("open");
       });
 
-      // 현재 메뉴 토글
       if (!isOpen) {
         dropdown.classList.add("open");
       }
     });
 
-    // 메뉴 내부 클릭은 바깥 클릭으로 처리하지 않음
     menu.addEventListener("click", (event) => {
       event.stopPropagation();
     });
   });
 
-  // 메뉴 밖 클릭 시 모두 닫기
   document.addEventListener("click", () => {
     dropdowns.forEach((dropdown) => {
       dropdown.classList.remove("open");
     });
   });
 
-  // ESC 키로 모두 닫기
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       dropdowns.forEach((dropdown) => {
@@ -74,7 +68,6 @@ function parseMarkdown(text) {
     if (parts.length >= 2) {
       const key = parts[0].trim();
       let value = parts.slice(1).join(":").trim();
-      // 앞뒤 따옴표 제거
       value = value.replace(/^["'](.*)["']$/, "$1");
       meta[key] = value;
     }
@@ -116,14 +109,12 @@ async function loadHighlightPosts() {
       })
     );
 
-    // 날짜 기준 내림차순 정렬 (최신순)
     posts.sort((a, b) => {
       const dateA = a.date ? new Date(a.date).getTime() : 0;
       const dateB = b.date ? new Date(b.date).getTime() : 0;
       return dateB - dateA;
     });
 
-    // 1. Today's Lead Story (가장 최신글 1개)
     const lead = posts[0];
     if (lead) {
       const formattedDate = lead.date ? new Date(lead.date).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }).toUpperCase() : "RECENT";
@@ -145,7 +136,6 @@ async function loadHighlightPosts() {
       `;
     }
 
-    // 2. What Matters Today (그 다음 최신글 최대 3개)
     if (posts.length > 1) {
       const otherPosts = posts.slice(1, 4);
       newsGridContainer.innerHTML = otherPosts.map(post => {
@@ -184,31 +174,9 @@ async function loadStashItems() {
   const stashGrid = document.getElementById("stash-items-grid");
   if (!stashGrid) return;
 
-  try {
-    const response = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/stash");
-    if (!response.ok) return; // CMS에 등록된 글이 아직 없으면 기본 샘플 카드 유지
+  const CACHE_KEY = "hobiknows_stash_cache_v1";
 
-    const files = await response.json();
-    const mdFiles = files.filter(file => file.name.endsWith(".md"));
-    if (mdFiles.length === 0) return;
-
-    const items = await Promise.all(
-      mdFiles.map(async (file) => {
-        const res = await fetch(file.download_url);
-        const text = await res.text();
-        const { meta } = parseMarkdown(text);
-        return meta;
-      })
-    );
-
-    // 최신 등록순 정렬
-    items.sort((a, b) => {
-      const dateA = a.date ? new Date(a.date).getTime() : 0;
-      const dateB = b.date ? new Date(b.date).getTime() : 0;
-      return dateB - dateA;
-    });
-
-    // 상품 카드 HTML 렌더링
+  const renderCards = (items) => {
     stashGrid.innerHTML = items.map((item, idx) => {
       const num = String(idx + 1).padStart(2, "0");
       const imgSrc = item.image ? item.image.replace(/^\//, "") : "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=85";
@@ -242,7 +210,50 @@ async function loadStashItems() {
         </article>
       `;
     }).join("");
+  };
 
+  // 1. 캐시된 데이터가 있으면 즉시 렌더링
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      const parsedCache = JSON.parse(cached);
+      if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+        renderCards(parsedCache);
+      }
+    } catch (e) {
+      localStorage.removeItem(CACHE_KEY);
+    }
+  }
+
+  // 2. GitHub에서 최신 데이터 동기화
+  try {
+    const response = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/stash");
+    if (!response.ok) return;
+
+    const files = await response.json();
+    const mdFiles = files.filter(file => file.name.endsWith(".md"));
+    if (mdFiles.length === 0) return;
+
+    const items = await Promise.all(
+      mdFiles.map(async (file) => {
+        const res = await fetch(file.download_url);
+        const text = await res.text();
+        const { meta } = parseMarkdown(text);
+        return meta;
+      })
+    );
+
+    items.sort((a, b) => {
+      const dateA = a.date ? new Date(a.date).getTime() : 0;
+      const dateB = b.date ? new Date(b.date).getTime() : 0;
+      return dateB - dateA;
+    });
+
+    const serialized = JSON.stringify(items);
+    if (cached !== serialized) {
+      localStorage.setItem(CACHE_KEY, serialized);
+      renderCards(items);
+    }
   } catch (error) {
     console.error("Error loading Stash items:", error);
   }
