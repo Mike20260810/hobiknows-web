@@ -1,88 +1,189 @@
-async function loadStashItems() {
-  const stashGrid = document.getElementById("stash-items-grid");
-  if (!stashGrid) return;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  const CACHE_KEY = "hobiknows_stash_cache_v1";
+  <title>HOBI'S STASH — HOBIKNOWS</title>
+  <meta
+    name="description"
+    content="Hidden gems, viral gadgets, and curated daily essentials handpicked by HOBIKNOWS."
+  >
 
-  const renderCards = (items) => {
-    stashGrid.innerHTML = items.map((item, idx) => {
-      const num = String(idx + 1).padStart(2, "0");
-      const imgSrc = item.image ? item.image.replace(/^\//, "") : "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=85";
-      const shortsButton = item.shorts_url
-        ? `<a href="${item.shorts_url}" target="_blank" rel="noopener noreferrer" class="stash-shorts-link">▶ Watch 15s Demo</a>`
-        : "";
+  <link rel="icon" type="image/png" href="/hobiknows-favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
 
-      return `
-        <article class="stash-card">
-          <div class="stash-media">
-            <img src="${imgSrc}" alt="${item.title || 'Product'}">
-            <span class="stash-badge">${num} · ${item.category || 'CURATED'}</span>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div>
+        <a href="index.html" class="brand">HOBIKNOWS<span class="dot">.</span></a>
+        <div class="tagline">Know the world. Imagine new ones.</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">HOME</a>
+
+      <div class="dropdown">
+        <a href="index.html#insights" class="dropdown-toggle">INSIGHTS ⌄</a>
+        <ul class="dropdown-menu">
+          <li><a href="highlight.html">Highlight</a></li>
+          <li><a href="trade-insight.html">Trade Insight</a></li>
+          <li><a href="ai-lab.html">AI Lab</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown">
+        <a href="index.html#stories" class="dropdown-toggle active">STORIES ⌄</a>
+        <ul class="dropdown-menu">
+          <li><a href="tikita.html">TIKITA</a></li>
+          <li><a href="stash.html">Hobi's Stash</a></li>
+          <li><a href="web-novel.html">Web Novel</a></li>
+        </ul>
+      </div>
+
+      <a href="about.html">ABOUT</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="dropdown">
+        <span class="lang dropdown-toggle">🌐 EN ⌄</span>
+        <ul class="dropdown-menu dropdown-menu-right">
+          <li><a href="?lang=en">English</a></li>
+          <li><a href="?lang=ko">Korean</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="stash-hero">
+    <div class="stash-hero-inner">
+
+      <div class="stash-eyebrow">
+        <span>HOBIKNOWS</span>
+        <span class="stash-line"></span>
+        <span>CURATED FINDS & VIRAL GEAR</span>
+      </div>
+
+      <div class="stash-hero-grid">
+        <div>
+          <div class="stash-hero-number">CURATION · 02</div>
+          <h1>HOBI'S<br>STASH<span class="dot">.</span></h1>
+        </div>
+
+        <div class="stash-hero-copy">
+          <p class="stash-lead">
+            Hidden gems & viral gear.<br>
+            Handpicked finds worth the hype.
+          </p>
+          <p>
+            From clever desk upgrades and daily problem-solvers to trending gadgets
+            featured in our Shorts & Reels — every item here is curated to upgrade your everyday routine.
+          </p>
+          <div class="stash-disclosure">
+            *Disclosure: As an Amazon Associate, HOBIKNOWS earns from qualifying purchases at no extra cost to you.
           </div>
+        </div>
+      </div>
 
-          <div class="stash-body">
-            <div class="stash-meta">
-              <span>${item.category || 'PICK'}</span>
-              <span>${item.tag || 'TOP PICK'}</span>
-            </div>
+    </div>
+  </section>
 
-            <h3>${item.title || 'Untitled Product'}</h3>
-            <p>${item.summary || ''}</p>
 
-            <div class="stash-actions">
-              <a href="${item.amazon_url || 'https://www.amazon.com/'}" target="_blank" rel="nofollow noopener noreferrer" class="stash-amazon-btn">
-                Check Price on Amazon <span>→</span>
-              </a>
-              ${shortsButton}
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-  };
+  <main class="stash-main">
 
-  // 1. 캐시된 데이터가 있으면 즉시 렌더링
-  const cached = localStorage.getItem(CACHE_KEY);
-  if (cached) {
-    try {
-      const parsedCache = JSON.parse(cached);
-      if (Array.isArray(parsedCache) && parsedCache.length > 0) {
-        renderCards(parsedCache);
-      }
-    } catch (e) {
-      localStorage.removeItem(CACHE_KEY);
-    }
-  }
+    <!-- FEATURED PICKS GRID -->
+    <section class="stash-library" id="finds">
+      <div class="stash-library-head">
+        <div>
+          <span>01 / THE VAULT</span>
+          <h2>Latest Stash Picks</h2>
+        </div>
+        <span>AS SEEN ON SHORTS & REELS</span>
+      </div>
 
-  // 2. GitHub에서 최신 데이터 동기화
-  try {
-    const response = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/stash");
-    if (!response.ok) return;
+      <!-- 상품 카드 그리드 (로딩 중 스켈레톤 UI 표시 후 Decap CMS 데이터 렌더링) -->
+      <div class="stash-grid" id="stash-items-grid">
+        <div class="stash-skeleton"></div>
+        <div class="stash-skeleton"></div>
+        <div class="stash-skeleton"></div>
+      </div>
+    </section>
 
-    const files = await response.json();
-    const mdFiles = files.filter(file => file.name.endsWith(".md"));
-    if (mdFiles.length === 0) return;
 
-    const items = await Promise.all(
-      mdFiles.map(async (file) => {
-        const res = await fetch(file.download_url);
-        const text = await res.text();
-        const { meta } = parseMarkdown(text);
-        return meta;
-      })
-    );
+    <!-- ENDING CTA -->
+    <section class="stash-ending">
+      <div>
+        <span class="stash-ending-kicker">NEW DROPS EVERY WEEK</span>
+        <h2>
+          Tested in real life.<br>
+          Curated for your daily upgrade.
+        </h2>
+      </div>
 
-    items.sort((a, b) => {
-      const dateA = a.date ? new Date(a.date).getTime() : 0;
-      const dateB = b.date ? new Date(b.date).getTime() : 0;
-      return dateB - dateA;
-    });
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stash-ending-btn">
+        Watch More on YouTube Shorts <span>↗</span>
+      </a>
+    </section>
 
-    const serialized = JSON.stringify(items);
-    if (cached !== serialized) {
-      localStorage.setItem(CACHE_KEY, serialized);
-      renderCards(items);
-    }
-  } catch (error) {
-    console.error("Error loading Stash items:", error);
-  }
-}
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">HOBIKNOWS<span class="dot">.</span></div>
+        <div class="tagline">Know the world. Imagine new ones.</div>
+      </div>
+
+      <div>
+        <h5>INSIGHTS</h5>
+        <a href="highlight.html">Highlight</a><br>
+        <a href="trade-insight.html">Trade Insight</a><br>
+        <a href="ai-lab.html">AI Lab</a>
+      </div>
+
+      <div>
+        <h5>STORIES</h5>
+        <a href="tikita.html">TIKITA</a><br>
+        <a href="stash.html">Hobi's Stash</a><br>
+        <a href="web-novel.html">Web Novel</a>
+      </div>
+
+      <div>
+        <h5>COMPANY</h5>
+        <a href="about.html">About Us</a><br>
+        <a href="contact.html">Contact</a><br>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+
+      <div>
+        <h5>Stay Updated</h5>
+        <p>Get the latest insights and stories.</p>
+        <div class="subscribe">
+          <input type="email" placeholder="Enter your email">
+          <button type="button">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 HOBIKNOWS. All rights reserved.</span>
+      <span>A Smarter World. A More Creative Tomorrow.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
