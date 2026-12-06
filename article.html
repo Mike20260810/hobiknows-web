@@ -91,12 +91,13 @@
     <nav class="nav">
       <a href="index.html">HOME</a>
       <a href="highlight.html">HIGHLIGHT</a>
+      <a href="travel.html">TRAVEL</a>
       <a href="about.html">ABOUT</a>
     </nav>
   </header>
 
   <main class="article-container">
-    <a href="highlight.html" class="back-link">← Back to Highlight</a>
+    <a href="highlight.html" id="article-back-link" class="back-link">← Back to Highlight</a>
     
     <div id="article-content">
       <p>Loading article...</p>
@@ -115,7 +116,7 @@ function parseMarkdown(text) {
   const body = match[2];
   const meta = {};
 
-  rawMeta.split("\n").forEach((line) => {
+  rawMeta.split(/\r?\n/).forEach((line) => {
     const parts = line.split(":");
     if (parts.length >= 2) {
       const key = parts[0].trim();
@@ -130,7 +131,14 @@ function parseMarkdown(text) {
 async function renderArticle() {
   const params = new URLSearchParams(window.location.search);
   const path = params.get("path");
+  const back = params.get("back");
   const container = document.getElementById("article-content");
+  const backLink = document.getElementById("article-back-link");
+
+  if (back === "travel" && backLink) {
+    backLink.href = "travel.html";
+    backLink.textContent = "← Back to Travel";
+  }
 
   if (!path) {
     container.innerHTML = "<h2>Article not found.</h2>";
