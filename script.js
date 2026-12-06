@@ -69,7 +69,7 @@ function parseMarkdown(text) {
   const body = match[2];
   const meta = {};
 
-  rawMeta.split("\n").forEach((line) => {
+  rawMeta.split(/\r?\n/).forEach((line) => {
     const parts = line.split(":");
     if (parts.length >= 2) {
       const key = parts[0].trim();
