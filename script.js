@@ -360,6 +360,127 @@ async function loadTravelPosts() {
 }
 
 
+/* =========================================================
+   Home Page: Sync Latest Travel & Stash Cards from CMS
+   ========================================================= */
+
+async function loadHomeLatestDiscoveries() {
+  const travelCard = document.getElementById("latest-travel-card");
+  const stashCard = document.getElementById("latest-stash-card");
+
+  if (!travelCard && !stashCard) return;
+
+  const formatShortDate = (dateStr) => {
+    if (!dateStr) return "RECENT";
+    const d = new Date(dateStr);
+    return isNaN(d) ? "RECENT" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  };
+
+  // 1. Latest Travel Card
+  if (travelCard) {
+    const updateTravelCard = (latest) => {
+      if (!latest) return;
+      const imgSrc = latest.image
+        ? latest.image.replace(/^\//, "")
+        : "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=700&q=80";
+      const isExternal = Boolean(latest.external_url);
+      const href = isExternal
+        ? latest.external_url
+        : (latest.downloadUrl ? `article.html?path=${encodeURIComponent(latest.downloadUrl)}&back=travel` : "travel.html");
+      const targetAttr = isExternal ? `target="_blank" rel="nofollow noopener noreferrer"` : "";
+
+      travelCard.innerHTML = `
+        <a href="${href}" ${targetAttr} style="text-decoration:none; color:inherit;">
+          <div class="article-thumb" style="background-image:url('${imgSrc}'); background-position:center center;"></div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="badge pink-badge">TRAVEL</span>
+              <span>${formatShortDate(latest.date)}</span>
+            </div>
+            <h4>${latest.title || "Seoul Beyond the Guidebook"}</h4>
+            <p>${latest.summary || ""}</p>
+          </div>
+        </a>
+      `;
+    };
+
+    try {
+      const cachedTravel = JSON.parse(localStorage.getItem("hobiknows_travel_cache_v1") || "[]");
+      if (cachedTravel.length > 0) updateTravelCard(cachedTravel[0]);
+
+      const res = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/travel");
+      if (res.ok) {
+        const files = await res.json();
+        const mdFiles = files.filter((f) => f.name.endsWith(".md"));
+        if (mdFiles.length > 0) {
+          const items = await Promise.all(
+            mdFiles.map(async (file) => {
+              const r = await fetch(file.download_url);
+              const { meta, body } = parseMarkdown(await r.text());
+              return { ...meta, body, downloadUrl: file.download_url };
+            })
+          );
+          items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+          localStorage.setItem("hobiknows_travel_cache_v1", JSON.stringify(items));
+          updateTravelCard(items[0]);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to sync home travel card:", e);
+    }
+  }
+
+  // 2. Latest Stash Card
+  if (stashCard) {
+    const updateStashCard = (latest) => {
+      if (!latest) return;
+      const imgSrc = latest.image
+        ? latest.image.replace(/^\//, "")
+        : "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80";
+
+      stashCard.innerHTML = `
+        <a href="stash.html" style="text-decoration:none; color:inherit;">
+          <div class="article-thumb" style="background-image:url('${imgSrc}'); background-position:center center;"></div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="badge pink-badge">STASH</span>
+              <span>${formatShortDate(latest.date)}</span>
+            </div>
+            <h4>${latest.title || "Viral Desk & Travel Essentials"}</h4>
+            <p>${latest.summary || ""}</p>
+          </div>
+        </a>
+      `;
+    };
+
+    try {
+      const cachedStash = JSON.parse(localStorage.getItem("hobiknows_stash_cache_v1") || "[]");
+      if (cachedStash.length > 0) updateStashCard(cachedStash[0]);
+
+      const res = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/stash");
+      if (res.ok) {
+        const files = await res.json();
+        const mdFiles = files.filter((f) => f.name.endsWith(".md"));
+        if (mdFiles.length > 0) {
+          const items = await Promise.all(
+            mdFiles.map(async (file) => {
+              const r = await fetch(file.download_url);
+              const { meta } = parseMarkdown(await r.text());
+              return meta;
+            })
+          );
+          items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+          localStorage.setItem("hobiknows_stash_cache_v1", JSON.stringify(items));
+          updateStashCard(items[0]);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to sync home stash card:", e);
+    }
+  }
+}
+
+
 /* ===========================
    Page Init
    =========================== */
@@ -369,4 +490,5 @@ document.addEventListener("DOMContentLoaded", () => {
   loadHighlightPosts();
   loadStashItems();
   loadTravelPosts();
+  loadHomeLatestDiscoveries();
 });
