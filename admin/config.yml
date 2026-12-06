@@ -1,9 +1,9 @@
-local_backend: true # <--- 이 줄을 추가합니다.
+local_backend: true
 
 backend:
   name: github
-  repo: Mike20260810/hobiknows-web # 본인의 GitHub 사용자명/저장소명 (예: hobi/hobiknows)
-  branch: main # 배포 메인 브랜치
+  repo: Mike20260810/hobiknows-web
+  branch: main
   
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
@@ -21,3 +21,18 @@ collections:
       - { label: "Cover Image", name: "image", widget: "image" }
       - { label: "Summary", name: "summary", widget: "text" }
       - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "stash"
+    label: "Hobi's Stash (Amazon Picks)"
+    folder: "posts/stash"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Product Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Category", name: "category", widget: "select", options: ["DESK TECH", "EDC & TRAVEL", "HOME & AMBIENCE", "GADGETS", "LIFESTYLE"] }
+      - { label: "Badge Tag", name: "tag", widget: "string", default: "TOP PICK" }
+      - { label: "Product Image", name: "image", widget: "image" }
+      - { label: "Short Description", name: "summary", widget: "text" }
+      - { label: "Amazon Affiliate Link", name: "amazon_url", widget: "string" }
+      - { label: "YouTube Shorts Link", name: "shorts_url", widget: "string", required: false }
