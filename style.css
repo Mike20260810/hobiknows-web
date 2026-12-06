@@ -39,7 +39,7 @@ button, input { font: inherit; }
 }
 
 .tikita-hero-inner, .tikita-main, .webnovel-hero-inner, .webnovel-main,
-.stash-hero-inner, .stash-main {
+.stash-hero-inner, .stash-main, .travel-hero-inner, .travel-main {
   width: min(1180px, calc(100% - 48px));
   margin-left: auto;
   margin-right: auto;
@@ -174,7 +174,7 @@ button, input { font: inherit; }
   filter: saturate(.8) contrast(1.05);
 }
 .stories .category-card:nth-child(2) .category-image { background-image: url("https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80"); }
-.stories .category-card:nth-child(3) .category-image { background: url("web-novel-assets/web-novel-main.png") center center / cover no-repeat; }
+.stories .category-card:nth-child(3) .category-image { background: url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80") center center / cover no-repeat; }
 
 .category-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
 .category-icon { font-size: 22px; margin-bottom: 5px; }
@@ -816,6 +816,87 @@ button, input { font: inherit; }
 .stash-ending-btn:hover { background: var(--navy); color: #fff; }
 
 /* =========================================================
+   TRAVEL PAGE
+   ========================================================= */
+.travel-hero {
+  padding: 96px 0 84px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(circle at 82% 20%, rgba(46,118,255,.10), transparent 32%),
+              radial-gradient(circle at 18% 85%, rgba(255,63,134,.08), transparent 28%),
+              linear-gradient(135deg, #f6faff, #ffffff 65%);
+}
+.travel-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 54px;
+  color: var(--pink); font-size: 11px; font-weight: 800; letter-spacing: .18em;
+}
+.travel-line { width: 68px; height: 1px; background: currentColor; opacity: .45; }
+.travel-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: end; }
+.travel-hero-number { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: #8b94a5; }
+.travel-hero h1 {
+  margin: 10px 0 0; font-family: var(--serif); font-size: clamp(64px, 9.5vw, 132px);
+  line-height: .88; letter-spacing: -.06em; color: var(--navy);
+}
+.travel-hero h1 .dot { color: var(--orange); }
+.travel-lead {
+  margin: 0 0 20px; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 31px);
+  line-height: 1.24; font-weight: 600; color: var(--navy);
+}
+.travel-hero-copy > p:not(.travel-lead) { margin: 0 0 24px; color: #5b677c; line-height: 1.75; font-size: 15px; }
+.travel-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.travel-tags span {
+  padding: 6px 11px; border: 1px solid var(--line); background: #fff;
+  color: #55637a; font-size: 10px; font-weight: 800; letter-spacing: .1em; border-radius: 6px;
+}
+
+.travel-main { padding: 64px 0 110px; }
+.travel-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding-bottom: 22px; margin-bottom: 34px; border-bottom: 1px solid var(--line);
+}
+.travel-head > div > span { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--pink); }
+.travel-head > span { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: #8c96a6; }
+.travel-head h2 { margin: 8px 0 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); line-height: 1; color: var(--navy); }
+
+.travel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.travel-card-item {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden; transition: transform .22s ease, box-shadow .22s ease;
+}
+.travel-card-item:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(18, 35, 62, .09); }
+.travel-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #eef2f7; }
+.travel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.travel-card-item:hover .travel-thumb img { transform: scale(1.04); }
+.travel-badge {
+  position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(13,29,54,.82); color: #fff; font-size: 10px; font-weight: 800;
+  letter-spacing: .1em; backdrop-filter: blur(6px);
+}
+.travel-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.travel-meta {
+  display: flex; justify-content: space-between; font-size: 10px; font-weight: 800;
+  letter-spacing: .12em; color: var(--pink); margin-bottom: 10px;
+}
+.travel-body h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 23px; line-height: 1.22; color: var(--navy); }
+.travel-body p { margin: 0 0 24px; font-size: 13px; line-height: 1.65; color: #637085; }
+.travel-link {
+  margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 800; color: var(--navy);
+}
+.travel-link:hover { color: var(--pink); }
+
+.travel-ending {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+  margin-top: 84px; padding-top: 60px; border-top: 1px solid var(--line);
+}
+.travel-ending-kicker { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--pink); }
+.travel-ending h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(36px, 4.5vw, 58px); line-height: 1.02; color: var(--navy); }
+.travel-ending-btn {
+  display: inline-flex; align-items: center; gap: 24px; padding: 16px 22px;
+  border: 1px solid var(--navy); color: var(--navy); font-size: 13px; font-weight: 800; transition: .2s ease;
+}
+.travel-ending-btn:hover { background: var(--navy); color: #fff; }
+
+/* =========================================================
    RESPONSIVE MEDIA QUERIES
    ========================================================= */
 @media (max-width: 1100px) {
@@ -834,11 +915,12 @@ button, input { font: inherit; }
   .about-why-content, .about-worlds, .about-explore-head, .about-philosophy-grid,
   .contact-hero-grid, .contact-form-layout, .contact-direct, .contact-type-grid,
   .privacy-layout, .tikita-hero-grid, .tikita-intro-grid, .tikita-story-card.featured,
-  .tikita-story-grid, .webnovel-hero-grid, .webnovel-intro-grid, .stash-hero-grid {
+  .tikita-story-grid, .webnovel-hero-grid, .webnovel-intro-grid, .stash-hero-grid,
+  .travel-hero-grid {
     grid-template-columns: 1fr;
   }
 
-  .trade-topic-grid, .ai-topic-grid, .about-explore-grid, .stash-grid {
+  .trade-topic-grid, .ai-topic-grid, .about-explore-grid, .stash-grid, .travel-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -846,7 +928,7 @@ button, input { font: inherit; }
   .highlight-explore, .ai-cta, .contact-form-layout { gap: 40px; padding: 40px; }
   .featured .tikita-story-visual { min-height: 430px; }
   .featured .tikita-story-body { padding: 42px; }
-  .tikita-ending, .webnovel-ending, .stash-ending { flex-direction: column; align-items: flex-start; }
+  .tikita-ending, .webnovel-ending, .stash-ending, .travel-ending { flex-direction: column; align-items: flex-start; }
   .privacy-nav { position: static; }
   .privacy-intro { grid-template-columns: 70px 1fr; }
   .about-philosophy-grid > div { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.15); padding: 25px 0; }
@@ -869,15 +951,16 @@ button, input { font: inherit; }
   .hero-scroll { left: 6vw; }
   .category-grid, .latest-grid, #github-posts-container, .value-strip,
   .trade-topic-grid, .trade-panel-grid, .ai-topic-grid, .experiment-steps,
-  .about-explore-grid, .stash-grid, .contact-form-row { grid-template-columns: 1fr; }
+  .about-explore-grid, .stash-grid, .travel-grid, .contact-form-row { grid-template-columns: 1fr; }
   .value-item + .value-item { border-left: 0; border-top: 1px solid var(--line); }
   .section-title-row, .highlight-section-head, .trade-section-head, .ai-section-head,
-  .tikita-library-head, .webnovel-library-head, .stash-library-head { display: block; }
+  .tikita-library-head, .webnovel-library-head, .stash-library-head, .travel-head { display: block; }
   .highlight-section-head > p, .trade-section-head p, .ai-section-head p { margin-top: 10px; }
   .world-section h2 { font-size: 42px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-bottom { flex-direction: column; }
-  .tikita-hero-inner, .tikita-main, .webnovel-hero-inner, .webnovel-main, .stash-hero-inner, .stash-main { width: min(100% - 28px, 1180px); }
+  .tikita-hero-inner, .tikita-main, .webnovel-hero-inner, .webnovel-main, .stash-hero-inner, .stash-main,
+  .travel-hero-inner, .travel-main { width: min(100% - 28px, 1180px); }
   .tikita-cover-grid, .webnovel-cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
   .tikita-cover-image, .webnovel-cover-image { border-radius: 12px; }
   .tikita-cover-info, .webnovel-cover-info { padding-top: 12px; }
