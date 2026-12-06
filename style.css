@@ -6422,3 +6422,340 @@ input {
   }
 
 }
+
+
+
+
+/* =========================================================
+   HOBI'S STASH (MAIN CARD & DEDICATED PAGE)
+   ========================================================= */
+
+/* 메인 페이지 STORIES 두 번째 카드 썸네일 교체 */
+.stories .category-card:nth-child(2) .category-image {
+  background-image: url("https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80");
+}
+
+/* STASH PAGE HERO */
+.stash-hero {
+  padding: 96px 0 84px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 82% 20%, rgba(255, 63, 134, .11), transparent 32%),
+    radial-gradient(circle at 18% 85%, rgba(255, 106, 26, .08), transparent 28%),
+    linear-gradient(135deg, #fff8fb, #ffffff 65%);
+}
+
+.stash-hero-inner,
+.stash-main {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.stash-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 54px;
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.stash-line {
+  width: 68px;
+  height: 1px;
+  background: currentColor;
+  opacity: .45;
+}
+
+.stash-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 70px;
+  align-items: end;
+}
+
+.stash-hero-number {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #8b94a5;
+}
+
+.stash-hero h1 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(64px, 9.5vw, 132px);
+  line-height: .88;
+  letter-spacing: -.06em;
+  color: var(--navy);
+}
+
+.stash-hero h1 .dot {
+  color: var(--orange);
+}
+
+.stash-lead {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 31px);
+  line-height: 1.24;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.stash-hero-copy > p:not(.stash-lead) {
+  margin: 0 0 20px;
+  color: #5b677c;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.stash-disclosure {
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--pink);
+  border-radius: 6px;
+  font-size: 11px;
+  color: #6b7689;
+  line-height: 1.5;
+}
+
+/* STASH LIBRARY & PRODUCT CARDS */
+.stash-main {
+  padding: 60px 0 110px;
+}
+
+.stash-library-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stash-library-head > div > span,
+.stash-library-head > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--pink);
+}
+
+.stash-library-head > span {
+  color: #8c96a6;
+}
+
+.stash-library-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  color: var(--navy);
+}
+
+.stash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.stash-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.stash-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(18, 35, 62, .09);
+}
+
+.stash-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #f2f4f8;
+  overflow: hidden;
+}
+
+.stash-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.stash-card:hover .stash-media img {
+  transform: scale(1.03);
+}
+
+.stash-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(13, 29, 54, .82);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  backdrop-filter: blur(6px);
+}
+
+.stash-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.stash-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+
+.stash-body h3 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.22;
+  color: var(--navy);
+}
+
+.stash-body p {
+  margin: 0 0 24px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #637085;
+}
+
+.stash-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stash-amazon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .2s ease;
+}
+
+.stash-amazon-btn:hover {
+  background: var(--pink);
+}
+
+.stash-shorts-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a5770;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.stash-shorts-link:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+/* STASH ENDING */
+.stash-ending {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 84px;
+  padding-top: 60px;
+  border-top: 1px solid var(--line);
+}
+
+.stash-ending-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--pink);
+}
+
+.stash-ending h2 {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 58px);
+  line-height: 1.02;
+  color: var(--navy);
+}
+
+.stash-ending-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 22px;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.stash-ending-btn:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .stash-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .stash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stash-ending {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .stash-hero {
+    padding: 64px 0 56px;
+  }
+  .stash-hero-inner,
+  .stash-main {
+    width: min(100% - 28px, 1180px);
+  }
+  .stash-grid {
+    grid-template-columns: 1fr;
+  }
+  .stash-library-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
