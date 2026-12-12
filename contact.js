@@ -22,7 +22,7 @@ const firebaseConfig = {
   measurementId: "G-4NLNKX7B5P"
 };
 
-const GAS_WEBAPP_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const https://script.google.com/macros/s/AKfycbyhZz2iN4Rpfy_JEGvFfnrJsaWvU5IHxuvM5EbociGGH4BW3EJLTLYT5FML1r-7pgzz/exec = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
 
 
 // ===========================
@@ -82,11 +82,11 @@ function setSubmitting(isSubmitting) {
 // ===========================
 
 async function sendEmailNotification(payload) {
-  if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_DEPLOYMENT_ID")) {
+  if (!https://script.google.com/macros/s/AKfycbyhZz2iN4Rpfy_JEGvFfnrJsaWvU5IHxuvM5EbociGGH4BW3EJLTLYT5FML1r-7pgzz/exec || https://script.google.com/macros/s/AKfycbyhZz2iN4Rpfy_JEGvFfnrJsaWvU5IHxuvM5EbociGGH4BW3EJLTLYT5FML1r-7pgzz/exec.includes("YOUR_DEPLOYMENT_ID")) {
     return;
   }
 
-  await fetch(GAS_WEBAPP_URL, {
+  await fetch(https://script.google.com/macros/s/AKfycbyhZz2iN4Rpfy_JEGvFfnrJsaWvU5IHxuvM5EbociGGH4BW3EJLTLYT5FML1r-7pgzz/exec, {
     method: "POST",
     mode: "no-cors",
     headers: {
