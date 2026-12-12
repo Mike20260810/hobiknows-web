@@ -1,0 +1,133 @@
+/* =========================================================
+   TIKITA & WEB NOVEL PAGES
+   ========================================================= */
+.tikita-hero { padding: 96px 0 88px; border-bottom: 1px solid rgba(20,20,20,.12); }
+.tikita-eyebrow, .webnovel-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 58px; font-size: 11px; font-weight: 700; letter-spacing: .18em; }
+.tikita-line, .webnovel-line { width: 72px; height: 1px; background: currentColor; opacity: .35; }
+.tikita-hero-grid, .webnovel-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: end; }
+.tikita-hero-number, .tikita-story-meta, .tikita-section-label, .tikita-ending-kicker,
+.webnovel-hero-number, .webnovel-section-label, .webnovel-ending-kicker { font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.tikita-hero h1 { margin: 8px 0 0; font-size: clamp(72px, 11vw, 150px); line-height: .88; letter-spacing: -.07em; }
+.tikita-lead { margin: 0 0 22px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.22; font-weight: 600; letter-spacing: -.035em; }
+.tikita-hero-copy > p:not(.tikita-lead), .webnovel-hero-copy > p:not(.webnovel-lead) { max-width: 540px; margin: 0; line-height: 1.8; opacity: .68; }
+.tikita-platform-btn, .tikita-ending-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; margin-top: 34px;
+  padding: 16px 20px; border: 1px solid currentColor; color: inherit; font-size: 13px; font-weight: 700;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.tikita-platform-btn:hover, .tikita-ending-btn:hover { transform: translateY(-2px); background: #151515; color: #fff; }
+
+.tikita-main, .webnovel-main { padding: 0 0 110px; }
+.tikita-intro, .webnovel-intro { padding: 86px 0 92px; }
+.tikita-intro-compact { padding-bottom: 64px; }
+.tikita-section-label, .webnovel-section-label { display: flex; gap: 14px; margin-bottom: 40px; opacity: .58; }
+.tikita-intro-grid, .webnovel-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.tikita-intro-grid h2 { margin: 0; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; letter-spacing: -.055em; }
+.tikita-intro-grid p, .tikita-intro-copy p { max-width: 540px; margin: 5px 0 0; line-height: 1.85; opacity: .66; }
+.tikita-about-link { margin-top: 22px; }
+
+.tikita-library, .webnovel-library { border-top: 1px solid rgba(20,20,20,.12); padding-top: 22px; }
+.tikita-library-head, .webnovel-library-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; padding: 34px 0 28px; text-align: left;
+}
+.tikita-library-head > span, .webnovel-library-head > div > span, .webnovel-library-head > span { font-size: 11px; font-weight: 700; letter-spacing: .16em; opacity: .5; }
+.tikita-library-head h2 { margin: 0; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -.05em; }
+
+.tikita-story-card { overflow: hidden; border: 1px solid rgba(20,20,20,.13); background: rgba(255,255,255,.38); }
+.tikita-story-card.featured { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 560px; margin-bottom: 24px; }
+.tikita-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.tikita-story-visual { position: relative; min-height: 330px; overflow: hidden; background: radial-gradient(circle at 70% 30%, rgba(255,255,255,.34), transparent 24%), linear-gradient(135deg, #c9c0b5 0%, #8f7f73 48%, #302d30 100%); }
+.featured .tikita-story-visual { min-height: 560px; }
+.tikita-story-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.30), transparent 55%); }
+.visual-island { background: radial-gradient(circle at 74% 22%, rgba(240,220,167,.62), transparent 18%), linear-gradient(145deg, #77939a 0%, #375c63 42%, #1d3432 70%, #151c1a 100%); }
+.visual-potion { background: linear-gradient(145deg, #d8c3c8, #9d6575 52%, #382b36); }
+.visual-bride { background: linear-gradient(145deg, #d6c8bb, #8d776b 52%, #312b2a); }
+.visual-succubus { background: linear-gradient(145deg, #b8a5bc, #66526f 48%, #241f2a); }
+.visual-office { background: linear-gradient(145deg, #d7d7d2, #8c918d 50%, #343a3a); }
+.visual-tengu { background: linear-gradient(145deg, #b7b1a4, #666b63 50%, #292b28); }
+.visual-husband { background: linear-gradient(145deg, #c8b7a5, #826c5e 50%, #302924); }
+.tikita-card-index, .tikita-genre { position: absolute; z-index: 2; top: 22px; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #fff; }
+.tikita-card-index { left: 22px; }
+.tikita-genre { right: 22px; }
+.tikita-story-body { padding: 42px; }
+.featured .tikita-story-body { display: flex; flex-direction: column; justify-content: center; padding: 64px; }
+.tikita-story-meta { margin-bottom: 20px; opacity: .48; }
+.tikita-story-body h2, .tikita-story-body h3 { margin: 0 0 22px; line-height: .98; letter-spacing: -.05em; }
+.tikita-story-body h2 { font-size: clamp(42px, 4.7vw, 68px); }
+.tikita-story-body h3 { font-size: clamp(31px, 3.2vw, 46px); }
+.tikita-story-body p { margin: 0; line-height: 1.75; opacity: .67; }
+.tikita-story-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; width: fit-content; margin-top: 30px; padding-bottom: 7px; border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.tikita-story-link:hover, .tikita-story-link.secondary { opacity: .55; }
+.tikita-link-row { display: flex; flex-wrap: wrap; gap: 24px; }
+
+.tikita-cover-grid, .webnovel-cover-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; align-items: start; }
+.tikita-cover-card, .webnovel-cover-link { display: flex; flex-direction: column; min-width: 0; height: 100%; color: inherit; }
+.webnovel-cover-card { min-width: 0; }
+.tikita-cover-image, .webnovel-cover-image { position: relative; width: 100%; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 18px; background: #ece9e4; }
+.webnovel-cover-image { border: 1px solid rgba(20,20,20,.09); background: #eeeae3; }
+.tikita-cover-image img, .webnovel-cover-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .45s ease; }
+.tikita-cover-card:hover .tikita-cover-image img, .webnovel-cover-link:hover .webnovel-cover-image img { transform: scale(1.025); }
+.tikita-cover-number, .webnovel-cover-number {
+  position: absolute; z-index: 4; left: 14px; top: 14px; display: flex; align-items: center; justify-content: center;
+  min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: rgba(15,15,15,.72); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; backdrop-filter: blur(8px);
+}
+.tikita-cover-info, .webnovel-cover-info { padding: 18px 3px 0; text-align: left; }
+.tikita-cover-info > span { display: block; margin-bottom: 9px; font-size: 10px; font-weight: 700; letter-spacing: .14em; opacity: .48; }
+.tikita-cover-info h3, .webnovel-cover-info h3 { margin: 0; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.08; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.tikita-cover-info p { margin: 12px 0 0; font-size: 13px; line-height: 1.65; opacity: .62; }
+
+.tikita-ending, .webnovel-ending { display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-top: 92px; padding-top: 70px; border-top: 1px solid rgba(20,20,20,.13); }
+.tikita-ending h2, .webnovel-ending h2 { margin: 12px 0 0; font-size: clamp(42px, 5.5vw, 76px); line-height: .98; letter-spacing: -.055em; }
+.tikita-ending-btn, .webnovel-ending-btn { flex: 0 0 auto; margin: 0; }
+
+/* WEB NOVEL SPECIFIC */
+.webnovel-hero { padding: 96px 0 88px; border-bottom: 1px solid rgba(20,20,20,.12); background: radial-gradient(circle at 82% 18%, rgba(205,181,145,.12), transparent 28%), #fff; }
+.webnovel-eyebrow { color: #8b6f50; }
+.webnovel-hero h1 { margin: 8px 0 0; color: var(--navy); font-family: var(--serif); font-size: clamp(72px, 11vw, 150px); line-height: .88; letter-spacing: -.07em; }
+.webnovel-hero h1 span { color: #a98059; }
+.webnovel-lead { margin: 0 0 22px; color: var(--navy); font-family: var(--serif); font-size: clamp(22px, 2.2vw, 32px); line-height: 1.22; font-weight: 600; letter-spacing: -.035em; }
+.webnovel-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; margin-top: 34px; padding: 16px 20px; border: 1px solid var(--navy); color: var(--navy); font-size: 13px; font-weight: 700; transition: .2s ease; }
+.webnovel-btn:hover { transform: translateY(-2px); background: var(--navy); color: #fff; }
+.webnovel-section-label { color: #7d8795; opacity: 1; }
+.webnovel-section-label span, .webnovel-ending-kicker { color: #9b7653; }
+.webnovel-intro-grid h2, .webnovel-library-head h2, .webnovel-cover-info h3, .webnovel-ending h2 { color: var(--navy); font-family: var(--serif); }
+.webnovel-intro-copy { max-width: 540px; }
+.webnovel-intro-copy p { margin: 5px 0 18px; color: #687486; font-size: 13px; line-height: 1.85; }
+.webnovel-placeholder { background: radial-gradient(circle at 75% 18%, rgba(255,255,255,.45), transparent 23%), linear-gradient(155deg, #e8dfd1 0%, #c6b49b 43%, #87725e 72%, #3e342e 100%); }
+.webnovel-placeholder::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.35); pointer-events: none; }
+.webnovel-placeholder-inner { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; color: #fff; text-align: center; }
+.webnovel-placeholder-inner span { margin-bottom: 45px; font-size: 9px; font-weight: 800; letter-spacing: .22em; }
+.webnovel-placeholder-inner strong { font-family: var(--serif); font-size: clamp(31px, 3vw, 45px); line-height: .9; letter-spacing: -.04em; }
+.webnovel-placeholder-inner small { margin-top: 45px; font-size: 8px; font-weight: 700; letter-spacing: .2em; }
+.webnovel-empty .webnovel-cover-image { background: linear-gradient(145deg, #f5f2ed, #ebe5dc); }
+.webnovel-empty-mark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #9b8d7c; }
+.webnovel-empty-mark span { font-family: var(--serif); font-size: 48px; font-weight: 300; }
+.webnovel-empty-mark small { margin-top: 14px; font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.webnovel-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 9px; font-size: 10px; font-weight: 700; letter-spacing: .14em; opacity: .48; }
+.webnovel-cover-info p { margin: 12px 0 0; color: #6e7785; font-size: 13px; line-height: 1.65; }
+
+@media (max-width: 1100px) {
+  .tikita-cover-grid, .webnovel-cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 20px; }
+}
+
+@media (max-width: 960px) {
+  .tikita-hero-grid, .tikita-intro-grid, .tikita-story-card.featured,
+  .tikita-story-grid, .webnovel-hero-grid, .webnovel-intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured .tikita-story-visual { min-height: 430px; }
+  .featured .tikita-story-body { padding: 42px; }
+  .tikita-ending, .webnovel-ending { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 760px) {
+  .tikita-library-head, .webnovel-library-head { display: block; }
+  .tikita-hero-inner, .tikita-main, .webnovel-hero-inner, .webnovel-main { width: min(100% - 28px, 1180px); }
+  .tikita-cover-grid, .webnovel-cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
+  .tikita-cover-image, .webnovel-cover-image { border-radius: 12px; }
+  .tikita-cover-info, .webnovel-cover-info { padding-top: 12px; }
+  .tikita-cover-info h3, .webnovel-cover-info h3 { font-size: 17px; }
+  .tikita-cover-info p, .webnovel-cover-info p { display: none; }
+}
