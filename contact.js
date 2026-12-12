@@ -189,21 +189,3 @@ if (form) {
   });
 
 }
-```[cite: 29]
-
----
-
-### 3단계: 동작 테스트 및 확인 기준
-
-1. `contact.js`에 복사한 `GAS_WEBAPP_URL`을 넣고 저장·커밋·푸시해 Vercel 배포를 반영합니다.
-2. 실제 사이트의 문의 페이지에서 테스트 문의를 한 건 전송합니다[cite: 30].
-3. **확인 기준:**
-   * Firebase 콘솔 → Firestore Database → `contactMessages` 컬렉션에 새 문서가 생성됩니다[cite: 29].
-   * `RECIPIENT_EMAIL`로 지정한 Gmail 받은편지함(또는 스팸함)에 `[HOBIKNOWS 문의]` 제목의 메일이 도착하고, 답장(`Reply`) 시 문의자 `email`로 바로 회신할 수 있게 `replyTo`가 설정되어 있습니다.
-   * Apps Script 코드나 웹앱 URL을 수정한 뒤에는 **배포 → 배포 관리 → 새 버전**으로 업데이트해야 실제 반영됩니다.
-
-<ElicitationsGroup message="연동 후 추가로 다듬고 싶은 부분이 있다면 선택해 주세요:">
-  <Elicitation label="스팸·봇 유입 줄이기" query="문의 폼에 봇 스팸이 들어오는 걸 줄이려면 어떻게 보완할 수 있을까?"/>
-  <Elicitation label="Firestore 보안 규칙 점검" query="contactMessages 컬렉션용 Firestore 보안 규칙을 어떻게 설정하는 게 좋을까?"/>
-  <Elicitation label="메일 본문 포맷 수정" query="Gmail로 오는 알림 메일 제목이나 본문 양식을 내 취향대로 바꾸고 싶어."/>
-</ElicitationsGroup>
