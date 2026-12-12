@@ -54,3 +54,18 @@ collections:
       - { label: "Short Summary", name: "summary", widget: "text" }
       - { label: "External Link (Optional)", name: "external_url", widget: "string", required: false, hint: "외부 예약/제휴 링크로 바로 연결할 경우 입력 (비워두면 본문 상세 페이지로 연결)" }
       - { label: "Body (Guide Content)", name: "body", widget: "markdown", required: false }
+
+      - name: "tikita"
+    label: "Tikita Stories"
+    folder: "posts/tikita"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Story Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Genre / Category", name: "category", widget: "select", options: ["OFFICE ROMANCE", "FANTASY", "MODERN DRAMA", "INTERACTIVE", "ROMANCE"] }
+      - { label: "Badge Tag", name: "tag", widget: "string", default: "PLAY ON TIKITA", required: false }
+      - { label: "Cover Image", name: "image", widget: "image" }
+      - { label: "Short Summary", name: "summary", widget: "text" }
+      - { label: "Tikita Story URL", name: "tikita_url", widget: "string" }
+      - { label: "Body (Optional Note)", name: "body", widget: "markdown", required: false }
