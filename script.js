@@ -361,6 +361,97 @@ async function loadTravelPosts() {
 
 
 /* =========================================================
+   Decap CMS Markdown Fetcher for TIKITA Page
+   ========================================================= */
+
+async function loadTikitaPosts() {
+  const tikitaGrid = document.getElementById("tikita-items-grid");
+  if (!tikitaGrid) return;
+
+  const CACHE_KEY = "hobiknows_tikita_cache_v1";
+
+  const renderCards = (items) => {
+    if (!Array.isArray(items) || items.length === 0) return;
+
+    tikitaGrid.innerHTML = items.map((item, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      const imgSrc = item.image
+        ? item.image.replace(/^\//, "")
+        : "tikita-assets/ex-girlfriend-junior.png";
+      const storyUrl = item.tikita_url || "https://tikita.ai/";
+      const titleText = item.title || "Untitled Story";
+
+      return `
+        <article class="tikita-cover-card">
+          <a class="tikita-cover-image"
+             href="${storyUrl}"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="${titleText}">
+            <img src="${imgSrc}" alt="${titleText}">
+            <span class="tikita-cover-number">${num}</span>
+          </a>
+          <div class="tikita-cover-info">
+            <span>${item.category || "TIKITA · STORY"}</span>
+            <h3>${titleText}</h3>
+            <p>${item.summary || ""}</p>
+          </div>
+        </article>
+      `;
+    }).join("");
+  };
+
+  // 1. 캐시된 데이터가 있으면 즉시 렌더링
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      const parsedCache = JSON.parse(cached);
+      if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+        renderCards(parsedCache);
+      }
+    } catch (e) {
+      localStorage.removeItem(CACHE_KEY);
+    }
+  }
+
+  // 2. GitHub posts/tikita 폴더에서 최신 스토리 동기화
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/tikita"
+    );
+    if (!response.ok) return;
+
+    const files = await response.json();
+    const mdFiles = files.filter((file) => file.name.endsWith(".md"));
+    if (mdFiles.length === 0) return;
+
+    const items = await Promise.all(
+      mdFiles.map(async (file) => {
+        const res = await fetch(file.download_url);
+        const text = await res.text();
+        const { meta } = parseMarkdown(text);
+        return meta;
+      })
+    );
+
+    items.sort((a, b) => {
+      const dateA = a.date ? new Date(a.date).getTime() : 0;
+      const dateB = b.date ? new Date(b.date).getTime() : 0;
+      return dateB - dateA;
+    });
+
+    const serialized = JSON.stringify(items);
+    if (cached !== serialized) {
+      localStorage.setItem(CACHE_KEY, serialized);
+      renderCards(items);
+    }
+  } catch (error) {
+    console.error("Error loading Tikita posts:", error);
+  }
+}
+
+
+/* =========================================================
    Home Page: Sync Latest Insights Cards from Highlight CMS
    ========================================================= */
 
@@ -457,16 +548,67 @@ async function loadHomeLatestInsights() {
    ========================================================= */
 
 async function loadHomeLatestDiscoveries() {
+  const tikitaCard = document.getElementById("latest-tikita-card");
   const travelCard = document.getElementById("latest-travel-card");
   const stashCard = document.getElementById("latest-stash-card");
 
-  if (!travelCard && !stashCard) return;
+  if (!tikitaCard && !travelCard && !stashCard) return;
 
   const formatShortDate = (dateStr) => {
     if (!dateStr) return "RECENT";
     const d = new Date(dateStr);
     return isNaN(d) ? "RECENT" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   };
+
+  // 0. Latest Tikita Card
+  if (tikitaCard) {
+    const updateTikitaCard = (latest) => {
+      if (!latest) return;
+      const imgSrc = latest.image
+        ? latest.image.replace(/^\//, "")
+        : "tikita-assets/ex-girlfriend-junior.png";
+      const href = latest.tikita_url || "tikita.html";
+
+      tikitaCard.innerHTML = `
+        <a href="${href}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit;">
+          <div class="article-thumb" style="background-image:url('${imgSrc}'); background-position:center 20%;"></div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="badge pink-badge">TIKITA</span>
+              <span>${formatShortDate(latest.date)}</span>
+            </div>
+            <h4>${latest.title || "Untitled Story"}</h4>
+            <p>${latest.summary || ""}</p>
+          </div>
+        </a>
+      `;
+    };
+
+    try {
+      const cachedTikita = JSON.parse(localStorage.getItem("hobiknows_tikita_cache_v1") || "[]");
+      if (cachedTikita.length > 0) updateTikitaCard(cachedTikita[0]);
+
+      const res = await fetch("https://api.github.com/repos/Mike20260810/hobiknows-web/contents/posts/tikita");
+      if (res.ok) {
+        const files = await res.json();
+        const mdFiles = files.filter((f) => f.name.endsWith(".md"));
+        if (mdFiles.length > 0) {
+          const items = await Promise.all(
+            mdFiles.map(async (file) => {
+              const r = await fetch(file.download_url);
+              const { meta } = parseMarkdown(await r.text());
+              return meta;
+            })
+          );
+          items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+          localStorage.setItem("hobiknows_tikita_cache_v1", JSON.stringify(items));
+          updateTikitaCard(items[0]);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to sync home tikita card:", e);
+    }
+  }
 
   // 1. Latest Travel Card
   if (travelCard) {
@@ -582,6 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
   loadHighlightPosts();
   loadStashItems();
   loadTravelPosts();
+  loadTikitaPosts();
   loadHomeLatestInsights();
   loadHomeLatestDiscoveries();
 });
