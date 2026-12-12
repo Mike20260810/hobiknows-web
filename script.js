@@ -62,20 +62,28 @@ function parseMarkdown(text) {
   const rawMeta = match[1];
   const body = match[2];
   const meta = {};
+  let currentKey = null;
 
   rawMeta.split(/\r?\n/).forEach((line) => {
-    const parts = line.split(":");
-    if (parts.length >= 2) {
-      const key = parts[0].trim();
-      let value = parts.slice(1).join(":").trim();
-      value = value.replace(/^["'](.*)["']$/, "$1");
-      meta[key] = value;
+    const keyMatch = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
+    if (keyMatch) {
+      currentKey = keyMatch[1].trim();
+      let value = keyMatch[2].trim();
+      if (value === ">" || value === "|") {
+        meta[currentKey] = "";
+      } else {
+        meta[currentKey] = value.replace(/^["'](.*)["']$/, "$1");
+      }
+    } else if (currentKey && /^\s+/.test(line)) {
+      const part = line.trim();
+      meta[currentKey] = meta[currentKey]
+        ? `${meta[currentKey]} ${part}`
+        : part;
     }
   });
 
   return { meta, body };
 }
-
 
 /* =========================================================
    Decap CMS Markdown Fetcher for Highlight Page
