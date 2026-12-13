@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
 
-  <title>TRADE INSIGHT — HOBIKNOWS</title>
+  <title>TRADE INSIGHT — Global Trade, Tariffs & B2B Sourcing | HOBIKNOWS</title>
 
   <meta
     name="description"
-    content="Practical analysis of global trade, tariffs, regulations, supply chains, logistics, and market data."
+    content="Practical analysis of global trade, tariffs, regulations, supply chains, B2B sourcing platforms like buyKOREA, and market data."
   >
+  <link rel="canonical" href="https://hobiknows.com/trade-insight.html">
 
   <link rel="icon" type="image/png" href="/hobiknows-favicon.png">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/insights-pages.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/insights-pages.css">
 </head>
 
 <body>
@@ -30,11 +32,11 @@
     </div>
 
     <!-- 드롭다운 메뉴 적용 -->
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary Navigation">
       <a href="index.html">HOME</a>
       
       <div class="dropdown">
-        <a href="index.html#insights" class="dropdown-toggle">INSIGHTS ⌄</a>
+        <a href="index.html#insights" class="dropdown-toggle active">INSIGHTS ⌄</a>
         <ul class="dropdown-menu">
           <li><a href="highlight.html">Highlight</a></li>
           <li><a href="trade-insight.html">Trade Insight</a></li>
@@ -51,18 +53,8 @@
         </ul>
       </div>
 
-      <a href="index.html#about">ABOUT</a>
+      <a href="about.html">ABOUT</a>
     </nav>
-
-    <div class="header-actions">
-      <div class="dropdown">
-        <span class="lang dropdown-toggle">🌐 EN ⌄</span>
-        <ul class="dropdown-menu dropdown-menu-right">
-          <li><a href="?lang=en">English</a></li>
-          <li><a href="?lang=ko">한국어</a></li>
-        </ul>
-      </div>
-    </div>
   </header>
 
 
@@ -88,7 +80,7 @@
           Making complex global trade
           easier to understand in practical terms.
           <br>
-          We analyze tariffs, regulations, supply chains, logistics, and market data
+          We analyze tariffs, regulations, supply chains, B2B sourcing platforms, and market data
           from a real-world business perspective.
         </p>
 
@@ -96,7 +88,7 @@
           <span>TARIFF</span>
           <span>REGULATION</span>
           <span>SUPPLY CHAIN</span>
-          <span>LOGISTICS</span>
+          <span>B2B SOURCING</span>
           <span>MARKET DATA</span>
         </div>
 
@@ -140,8 +132,8 @@
 
           <div>
             <span>04</span>
-            <strong>Markets</strong>
-            <small>Trade Data</small>
+            <strong>Sourcing</strong>
+            <small>B2B Platforms</small>
           </div>
 
         </div>
@@ -167,16 +159,91 @@
         </div>
 
         <p>
-          The trade issues that matter most right now
+          The trade issues and platforms that matter most right now
         </p>
 
       </div>
 
 
+      <!-- FEATURED 1: BUYKOREA PLATFORM GUIDE -->
+      <article class="trade-feature" id="buykorea-guide" style="margin-bottom: 2.5rem;">
+
+        <div
+          class="trade-feature-image"
+          role="img"
+          aria-label="Global container port and Korean export logistics"
+          style="
+            background-image:
+            url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85');
+          "
+        >
+
+          <span class="trade-feature-label">
+            SOURCING GUIDE
+          </span>
+
+        </div>
+
+
+        <div class="trade-feature-content">
+
+          <div class="trade-meta">
+            B2B PLATFORM · SOUTH KOREA (KOTRA) · DEC 13, 2026
+          </div>
+
+          <h3>
+            buyKOREA: South Korea's Official B2B Trade &amp; Sourcing Platform
+          </h3>
+
+          <p>
+            Operated by KOTRA (Korea Trade-Investment Promotion Agency),
+            <strong>buyKOREA</strong> connects global buyers directly with verified Korean manufacturers and exporters.
+            From product discovery and RFQ inquiries to online sample payments and KOTRA-backed trade support,
+            it serves as a core gateway for sourcing Korean industrial and consumer goods.
+          </p>
+
+          <div class="trade-key-points">
+
+            <div>
+              <span>01</span>
+              <p>
+                <strong>Verified Korean Suppliers:</strong> Search thousands of export-ready manufacturers across machinery, electronics, beauty, food, and industrial materials.
+              </p>
+            </div>
+
+            <div>
+              <span>02</span>
+              <p>
+                <strong>Direct RFQ &amp; Online Payment:</strong> Send buying inquiries, request quotes, and settle sample or small-batch orders securely through the platform.
+              </p>
+            </div>
+
+            <div>
+              <span>03</span>
+              <p>
+                <strong>KOTRA Trade Assistance:</strong> Leverage global trade center support, business matching, and export verification to reduce counterparty risk.
+              </p>
+            </div>
+
+          </div>
+
+          <a href="https://buykorea.org/" target="_blank" rel="noopener noreferrer" class="trade-read-more">
+            Visit Official buyKOREA Platform
+            <span>↗</span>
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- FEATURED 2: U.S. TARIFF CHANGES -->
       <article class="trade-feature">
 
         <div
           class="trade-feature-image"
+          role="img"
+          aria-label="Cargo ship and international trade containers"
           style="
             background-image:
             url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1600&q=85');
@@ -278,7 +345,7 @@
           </div>
 
           <h3>
-            Tariff & Customs
+            Tariff &amp; Customs
           </h3>
 
           <p>
@@ -617,7 +684,7 @@
       <div class="trade-data-copy">
 
         <span>
-          DATA & TOOLS
+          DATA &amp; TOOLS
         </span>
 
         <h2>
@@ -687,21 +754,21 @@
     </div>
 
     <div>
-      <h5>INSIGHTS</h5>
+      <h4>INSIGHTS</h4>
       <a href="highlight.html">Highlight</a><br>
       <a href="trade-insight.html">Trade Insight</a><br>
       <a href="ai-lab.html">AI Lab</a>
     </div>
 
     <div>
-      <h5>DISCOVER</h5>
+      <h4>DISCOVER</h4>
       <a href="tikita.html">TIKITA</a><br>
       <a href="stash.html">Hobi's Stash</a><br>
       <a href="travel.html">Travel</a>
     </div>
 
     <div>
-      <h5>COMPANY</h5>
+      <h4>COMPANY</h4>
       <a href="about.html">About Us</a><br>
       <a href="contact.html">Contact</a><br>
       <a href="privacy.html">Privacy Policy</a>
