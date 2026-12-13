@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
-  <title>HOBIKNOWS — Know the world. Imagine new ones.</title>
-  <meta name="description" content="Global insights, trade intelligence, AI technology, travel, and curated finds." />
+  <title>HOBIKNOWS — Global Trade, AI Insights, Travel & Curated Finds</title>
+  <meta name="description" content="Explore global trade and supply chain insights, practical AI for business, curated finds, travel guides, and interactive stories on HOBIKNOWS." />
   <link rel="canonical" href="https://hobiknows.com/" />
 
   <link rel="icon" type="image/png" href="/hobiknows-favicon.png">
@@ -25,7 +25,7 @@
       </div>
 
       <!-- Dropdown navigation -->
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary Navigation">
         <a href="https://hobiknows.com/" class="active">HOME</a>
 
         <div class="dropdown">
@@ -51,7 +51,7 @@
 
       <div class="header-actions">
         <div class="dropdown">
-          <span class="lang dropdown-toggle">🌐 EN ⌄</span>
+          <button type="button" class="lang dropdown-toggle">🌐 EN ⌄</button>
           <ul class="dropdown-menu dropdown-menu-right">
             <li><a href="https://hobiknows.com/?lang=en">English</a></li>
             <li><a href="https://hobiknows.com/?lang=ko">Korean</a></li>
@@ -100,7 +100,7 @@
           <div class="section-title-row">
             <div>
               <h2>INSIGHTS</h2>
-              <h3>Know the World</h3>
+              <p class="section-subtitle">Know the World</p>
             </div>
           </div>
           <p class="section-description">
@@ -147,7 +147,7 @@
           <div class="section-title-row">
             <div>
               <h2>DISCOVER</h2>
-              <h3>Stories, Places & Finds</h3>
+              <p class="section-subtitle">Stories, Places &amp; Finds</p>
             </div>
           </div>
           <p class="section-description">
@@ -196,48 +196,54 @@
       <section class="latest-wrap">
         <div class="latest-col insights-latest">
           <div class="latest-head">
-            <h3>Latest Insights</h3>
+            <h2>Latest Insights</h2>
             <a href="https://hobiknows.com/highlight.html" class="view-all">View All&nbsp; →</a>
           </div>
           <div class="latest-grid" id="home-latest-insights-grid">
             <article class="article-card">
-              <div class="article-thumb"
-                style="background-image:url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=700&q=80')">
-              </div>
-              <div class="article-body">
-                <div class="article-meta"><span class="badge blue-badge">TRADE</span><span>Sep 8, 2026</span></div>
-                <h4>U.S. Tariff Changes and What They Mean for Global Trade</h4>
-                <p>What it means for supply chains, trade strategy and businesses.</p>
-              </div>
+              <a href="https://hobiknows.com/trade-insight.html" style="text-decoration:none; color:inherit;">
+                <div class="article-thumb" role="img" aria-label="Container shipping and global trade port"
+                  style="background-image:url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=700&q=80')">
+                </div>
+                <div class="article-body">
+                  <div class="article-meta"><span class="badge blue-badge">TRADE</span><span>Sep 8, 2026</span></div>
+                  <h3>U.S. Tariff Changes and What They Mean for Global Trade</h3>
+                  <p>What it means for supply chains, trade strategy and businesses.</p>
+                </div>
+              </a>
             </article>
 
             <article class="article-card">
-              <div class="article-thumb"
-                style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80')">
-              </div>
-              <div class="article-body">
-                <div class="article-meta"><span class="badge blue-badge">TECH</span><span>Sep 7, 2026</span></div>
-                <h4>Why AI Infrastructure Keeps Accelerating</h4>
-                <p>Key drivers behind the next wave of AI adoption.</p>
-              </div>
+              <a href="https://hobiknows.com/ai-lab.html" style="text-decoration:none; color:inherit;">
+                <div class="article-thumb" role="img" aria-label="Circuit board and AI hardware infrastructure"
+                  style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80')">
+                </div>
+                <div class="article-body">
+                  <div class="article-meta"><span class="badge blue-badge">TECH</span><span>Sep 7, 2026</span></div>
+                  <h3>Why AI Infrastructure Keeps Accelerating</h3>
+                  <p>Key drivers behind the next wave of AI adoption.</p>
+                </div>
+              </a>
             </article>
 
             <article class="article-card">
-              <div class="article-thumb"
-                style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80')">
-              </div>
-              <div class="article-body">
-                <div class="article-meta"><span class="badge blue-badge">GLOBAL</span><span>Sep 6, 2026</span></div>
-                <h4>Global Economy Enters a New Phase</h4>
-                <p>Trends, risks, and opportunities in a shifting world.</p>
-              </div>
+              <a href="https://hobiknows.com/highlight.html" style="text-decoration:none; color:inherit;">
+                <div class="article-thumb" role="img" aria-label="Global network and world economy visualization"
+                  style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80')">
+                </div>
+                <div class="article-body">
+                  <div class="article-meta"><span class="badge blue-badge">GLOBAL</span><span>Sep 6, 2026</span></div>
+                  <h3>Global Economy Enters a New Phase</h3>
+                  <p>Trends, risks, and opportunities in a shifting world.</p>
+                </div>
+              </a>
             </article>
           </div>
         </div>
 
         <div class="latest-col stories-latest">
           <div class="latest-head">
-            <h3>Latest Discoveries</h3>
+            <h2>Latest Discoveries</h2>
             <a href="#discover" class="view-all">View All&nbsp; →</a>
           </div>
 
@@ -246,7 +252,7 @@
               <a href="https://tikita.ai/en/story/QAKOLMX4?referrer=YYMBAG" target="_blank" rel="noopener noreferrer"
                 style="text-decoration:none; color:inherit;">
 
-                <div class="article-thumb" style="background-image:url('tikita-assets/ex-girlfriend-junior.png');
+                <div class="article-thumb" role="img" aria-label="AI story cover for I Came to Work and Found My Ex-Girlfriend Was My Junior" style="background-image:url('tikita-assets/ex-girlfriend-junior.png');
                     background-position:center 20%;
              ">
                 </div>
@@ -257,7 +263,7 @@
                     <span>Sep 7, 2026</span>
                   </div>
 
-                  <h4>I Came to Work and Found My Ex-Girlfriend Was My Junior</h4>
+                  <h3>I Came to Work and Found My Ex-Girlfriend Was My Junior</h3>
                   <p>“My ex is my junior. What could go wrong?”</p>
                 </div>
               </a>
@@ -268,7 +274,7 @@
 
               <a href="https://hobiknows.com/travel.html" style="text-decoration:none; color:inherit;">
 
-                <div class="article-thumb" style="
+                <div class="article-thumb" role="img" aria-label="Seoul cityscape and local travel spots" style="
            background-image:url('https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=700&q=80');
            background-position:center center;
          ">
@@ -281,7 +287,7 @@
                     <span>Dec 2026</span>
                   </div>
 
-                  <h4>Seoul Beyond the Guidebook</h4>
+                  <h3>Seoul Beyond the Guidebook</h3>
 
                   <p>
                     Quiet alleys, late-night eateries, and hidden neighborhoods.
@@ -299,7 +305,7 @@
 
               <a href="https://hobiknows.com/stash.html" style="text-decoration:none; color:inherit;">
 
-                <div class="article-thumb" style="
+                <div class="article-thumb" role="img" aria-label="Curated desk setup and travel essentials" style="
            background-image:url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80');
            background-position:center center;
          ">
@@ -312,7 +318,7 @@
                     <span>Dec 2026</span>
                   </div>
 
-                  <h4>Viral Desk & Travel Essentials</h4>
+                  <h3>Viral Desk &amp; Travel Essentials</h3>
 
                   <p>
                     Handpicked everyday gear worth the hype.
@@ -369,21 +375,21 @@
     </div>
 
     <div>
-      <h5>INSIGHTS</h5>
+      <h4>INSIGHTS</h4>
       <a href="https://hobiknows.com/highlight.html">Highlight</a><br>
       <a href="https://hobiknows.com/trade-insight.html">Trade Insight</a><br>
       <a href="https://hobiknows.com/ai-lab.html">AI Lab</a>
     </div>
 
     <div>
-      <h5>DISCOVER</h5>
+      <h4>DISCOVER</h4>
       <a href="https://hobiknows.com/tikita.html">TIKITA</a><br>
       <a href="https://hobiknows.com/stash.html">Hobi's Stash</a><br>
       <a href="https://hobiknows.com/travel.html">Travel</a>
     </div>
 
     <div>
-      <h5>COMPANY</h5>
+      <h4>COMPANY</h4>
       <a href="https://hobiknows.com/about.html">About Us</a><br>
       <a href="https://hobiknows.com/contact.html">Contact</a><br>
       <a href="https://hobiknows.com/privacy.html">Privacy Policy</a>
